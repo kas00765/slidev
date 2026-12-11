@@ -106,6 +106,7 @@
     "shiki": "catalog:frontend",
     "sirv": "catalog:prod",
     "source-map-js": "catalog:prod",
+    "tinyexec": "catalog:prod",
     "typescript": "catalog:dev",
     "unhead": "catalog:frontend",
     "unocss": "catalog:prod",

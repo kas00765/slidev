@@ -170,7 +170,7 @@ catalogs:
     resolve-global: ^2.0.0
     sirv: ^3.0.2
     source-map-js: ^1.2.4
-    tinyexec: ^1.4.0
+    tinyexec: ^1.5.1
     unocss: ^66.13.0
     unplugin-icons: ^24.0.0
     unplugin-vue-components: ^32.1.0

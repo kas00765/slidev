@@ -1,7 +1,6 @@
 import type { ResolvedSlidevOptions, SlidevConfig, SlidevData } from '@slidev/types'
 import type { LogLevel, ViteDevServer } from 'vite'
 import type { Argv } from 'yargs'
-import { execFile } from 'node:child_process'
 import fs from 'node:fs/promises'
 import os from 'node:os'
 import process from 'node:process'
@@ -15,6 +14,7 @@ import path from 'pathe'
 import yargs from 'yargs'
 import { version } from '../package.json'
 import { createServer } from './commands/serve'
+import { openInExternalEditor, resolveEditorEntry } from './editor'
 import { getThemeMeta, resolveTheme } from './integrations/themes'
 import { resolveOptions } from './options'
 import { parser } from './parser'
@@ -114,6 +114,7 @@ cli.command(
   async ({ entry, theme, port: userPort, open, log, remote, tunnel, force, inspect, bind, base }) => {
     let server: ViteDevServer | undefined
     let port = 3030
+    let resolvedEntry = entry
 
     let lastRemoteUrl: string | undefined
 
@@ -130,6 +131,7 @@ cli.command(
 
     async function initServer() {
       const options = await resolveOptions({ entry, remote, theme, inspect, base }, 'dev')
+      resolvedEntry = resolveEditorEntry(options.entry)
       const host = remote !== undefined
         ? bind
         : 'localhost'
@@ -268,8 +270,7 @@ cli.command(
         name: 'e',
         fullname: 'edit',
         action() {
-          const editor = process.env.EDITOR || 'code'
-          execFile(editor, [entry])
+          void openInExternalEditor(resolvedEntry)
         },
       },
       {
